@@ -292,9 +292,7 @@ def schedule(
     if preset_seqs:
         filter_sequences = QTable.read(filt_seqs, format="ascii.ecsv")
         if len(filter_sequences) != 1:
-            filter_sequences = filter_sequences[
-                filter_sequences["Skymap"] == int(Path(skymap.name).stem)
-            ]
+            filter_sequences = filter_sequences["Skymap" == int(Path(skymap.name).stem)]
         visits = filter_sequences['Visits']
         exptime_seq = np.array(filter_sequences["ExpTimes"]) * u.s 
         cadence_seq = np.array(filter_sequences["Cadences"]) * u.min
