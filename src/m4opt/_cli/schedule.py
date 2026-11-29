@@ -181,7 +181,10 @@ def schedule(
     filt_seqs: Annotated[
         typer.FileBinaryRead | None,
         typer.Option(
-            help="Optional ECSV file for a telescope with filter changes with a sequence of exposure times and inter-round delays. Column names must be 'Skymap', 'ExpTimes', and 'Cadences'."
+            help="Optional ECSV file for a telescope with filter changes with a "
+            "sequence of exposure times, inter-round delays, filters, and visits."
+            " Corresponding column names must be 'Skymap', 'ExpTimes', 'Cadences',"
+            "'Filters', and 'Visits'.",
         ),
     ] = None,
     nside: Annotated[int, typer.Option(help="HEALPix resolution")] = 512,
@@ -290,7 +293,7 @@ def schedule(
         filter_sequences = QTable.read(filt_seqs, format="ascii.ecsv")
         if len(filter_sequences) != 1:
             filter_sequences = filter_sequences[
-                filter_sequences["Skymap"] == Path(skymap.name).stem
+                filter_sequences["Skymap"] == int(Path(skymap.name).stem)
             ]
         visits = filter_sequences['Visits']
         exptime_seq = np.array(filter_sequences["ExpTimes"]) * u.s 
